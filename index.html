@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#123d30" />
+  <title>随身牌桌｜电子筹码</title>
+  <link rel="stylesheet" href="./src/styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div><div class="eyebrow">POCKET POKER TABLE</div><h1>随身牌桌</h1></div>
+      <div class="room-pill">房间 <strong id="roomCode">----</strong></div>
+    </header>
+
+    <section id="lobby" class="panel lobby">
+      <h2>创建 / 加入牌局</h2>
+      <p class="muted">线下发牌，手机管理虚拟筹码。此压缩包是可运行的前端演示版。</p>
+      <div class="field"><label>你的昵称</label><input id="nickname" value="小明" maxlength="16"></div>
+      <div class="field"><label>初始筹码</label><input id="startingStack" type="number" min="1" value="300"></div>
+      <div class="actions">
+        <button id="createRoom" class="primary">创建荷官房间</button>
+        <div class="joinline"><input id="joinCode" placeholder="输入房间编号"><button id="joinRoom">加入房间</button></div>
+      </div>
+      <div id="lobbyMessage" class="notice">演示模式：数据保存在当前浏览器内，不提供跨设备实时同步。</div>
+    </section>
+
+    <section id="game" hidden>
+      <div class="game-head">
+        <div><span class="muted">当前牌局</span><h2 id="roomTitle">团建牌局</h2></div>
+        <div class="head-actions"><button id="copyCode">复制房间号</button><button id="closeRoom" class="danger">关闭房间</button></div>
+      </div>
+
+      <section class="table-wrap">
+        <div class="wood-frame">
+          <div class="felt">
+            <div class="seat-row top" id="topSeats"></div>
+            <div class="side-seat left" id="leftSeat"></div>
+            <div class="side-seat right" id="rightSeat"></div>
+            <div class="table-center">
+              <div class="pot-label">当前底池</div>
+              <div class="pot" id="pot">0</div>
+              <div class="street" id="street">等待开始</div>
+              <div class="community" id="community"><span>🂠</span><span>🂠</span><span>🂠</span><span>🂠</span><span>🂠</span></div>
+            </div>
+            <div class="seat-row bottom" id="bottomSeats"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel action-panel">
+        <div class="my-stack"><span class="muted">我的筹码</span><strong id="myStack">300</strong><span class="muted" id="turnHint">等待荷官开始</span></div>
+        <div class="bet-controls">
+          <input id="betAmount" type="number" min="1" value="20" aria-label="下注金额">
+          <button data-action="check">过牌</button><button data-action="call">跟注</button>
+          <button data-action="raise" class="primary">加注</button><button data-action="fold">弃牌</button><button data-action="allin" class="dark">全下</button>
+        </div>
+        <div class="dealer-controls">
+          <button id="startHand" class="primary">开始新一手</button>
+          <button id="nextStreet">推进阶段</button>
+          <button id="settle">结束本手 / 确认赢家</button>
+        </div>
+      </section>
+
+      <nav class="tabs">
+        <button class="tab active" data-tab="requests">申请筹码</button>
+        <button class="tab" data-tab="history">牌局记录</button>
+        <button class="tab" data-tab="stats">累计战绩</button>
+      </nav>
+      <section class="panel tab-panel" id="tabContent"></section>
+    </section>
+  </main>
+  <script src="./src/app.js"></script>
+</body>
+</html>
